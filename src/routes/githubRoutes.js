@@ -8,8 +8,8 @@ const {
 
 const router = express.Router();
 
-router.post("/analyze/:username", analyzeProfile);
 
+router.get("/analyze/:username", analyzeProfile);
 router.get("/profiles", getAllProfiles);
 
 router.get("/profiles/:username", getSingleProfile);

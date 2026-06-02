@@ -1,70 +1,53 @@
 # GitHub Profile Analyzer API
 
+## Overview
+
+GitHub Profile Analyzer API is a Node.js and Express.js backend application that analyzes GitHub user profiles using the GitHub Public API and stores useful insights in a MySQL database.
+
+---
+
+## Features
+
+- Analyze any GitHub profile using username
+- Fetch data from GitHub Public API
+- Store profile insights in MySQL database
+- Retrieve all analyzed profiles
+- Retrieve a single analyzed profile
+- RESTful API design
+- Deployed on Render
+
+---
+
 ## Tech Stack
 
-* Node.js
-* Express.js
-* MySQL
-* GitHub REST API
+- Node.js
+- Express.js
+- MySQL
+- GitHub REST API
+- Render
 
-## Installation
+---
 
-### 1. Clone Repository
+## Live API URL
 
-```bash
-git clone <repository-url>
-cd github-profile-analyzer
-```
+https://github-profile-analyzer-api-hqa2.onrender.com
 
-### 2. Install Dependencies
+---
 
-```bash
-npm install
-```
+## GitHub Repository
 
-### 3. Create Environment Variables
+https://github.com/Swathikala2004/GitHub-Profile-Analyzer-API
 
-Create a `.env` file in the root directory:
-
-```env
-PORT=5000
-
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_mysql_password
-DB_NAME=github_analyzer
-```
-
-### 4. Create Database
-
-```sql
-CREATE DATABASE github_analyzer;
-```
-
-Import the provided SQL file:
-
-```bash
-mysql -u root -p github_analyzer < github_analyzer.sql
-```
-
-### 5. Run Application
-
-```bash
-npm run dev
-```
-
-Server will start at:
-
-```text
-http://localhost:5000
-```
+---
 
 ## API Endpoints
 
-### Analyze GitHub Profile
+### 1. Analyze GitHub Profile
+
+**POST**
 
 ```http
-POST /api/github/analyze/:username
+/api/github/analyze/:username
 ```
 
 Example:
@@ -73,16 +56,39 @@ Example:
 POST /api/github/analyze/octocat
 ```
 
-### Get All Profiles
+Response:
+
+```json
+{
+  "success": true,
+  "message": "Profile analyzed and saved successfully"
+}
+```
+
+---
+
+### 2. Get All Analyzed Profiles
+
+**GET**
+
+```http
+/api/github/profiles
+```
+
+Example:
 
 ```http
 GET /api/github/profiles
 ```
 
-### Get Single Profile
+---
+
+### 3. Get Single Profile
+
+**GET**
 
 ```http
-GET /api/github/profiles/:username
+/api/github/profiles/:username
 ```
 
 Example:
@@ -90,3 +96,85 @@ Example:
 ```http
 GET /api/github/profiles/octocat
 ```
+
+---
+
+## Database Schema
+
+### Table: github_profiles
+
+| Column | Type |
+|----------|----------|
+| id | INT AUTO_INCREMENT PRIMARY KEY |
+| username | VARCHAR(255) UNIQUE |
+| name | VARCHAR(255) |
+| bio | TEXT |
+| public_repos | INT |
+| followers | INT |
+| following | INT |
+| public_gists | INT |
+| profile_url | VARCHAR(500) |
+| avatar_url | VARCHAR(500) |
+| account_created_at | TIMESTAMP |
+| analyzed_at | TIMESTAMP |
+
+---
+
+## Setup Instructions
+
+### Clone Repository
+
+```bash
+git clone https://github.com/Swathikala2004/GitHub-Profile-Analyzer-API.git
+```
+
+```bash
+cd GitHub-Profile-Analyzer-API
+```
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Configure Environment Variables
+
+Create a `.env` file:
+
+```env
+
+PORT=5000
+
+DB_HOST=sql12.freesqldatabase.com
+DB_USER=sql12829007
+DB_PASSWORD=5kXnGUFcLn
+DB_NAME=sql12829007
+DB_PORT=3306
+```
+
+### Run Application
+
+```bash
+npm start
+```
+
+Server runs on:
+
+```http
+http://localhost:5000
+```
+
+---
+
+## Sample Tested User
+
+```text
+octocat
+```
+
+---
+
+## Author
+
+Swathikala
